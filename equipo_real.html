@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resumen 3er Trimestre</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+    background: #030410;
+    font-family: Arial, sans-serif;
+    overflow-y: auto; /* permite scroll vertical */
+    overflow-x: hidden; /* opcional: oculta scroll horizontal */
+}
+
+    /* CANVAS */
+    #bgCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; }
+
+    /* GLOW central */
+    .centerGlow {
+        position: fixed;
+        top: 50%; left: 50%;
+        width: 600px; height: 600px;
+        background: radial-gradient(circle, rgba(30, 71, 160, 0.18), rgba(0,0,0,0));
+        transform: translate(-50%, -50%);
+        filter: blur(60px);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    /* LOADER */
+    #loader {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: #030910;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: opacity .4s ease;
+        z-index: 1000;
+    }
+    #loader.hidden { opacity: 0; pointer-events: none; }
+
+    .spinner {
+        width: 45px; height: 45px;
+        border: 4px solid rgba(80,120,200,0.3);
+        border-top-color: rgba(80,120,200,1);
+        border-radius: 50%;
+        animation: spin .6s linear infinite;
+    }
+    @keyframes spin { from {transform: rotate(0);} to {transform: rotate(360deg);} }
+
+    /* BOTÓN MENU (arriba der.) */
+    #menuBtn {
+        position: fixed;
+        top: 20px; right: 20px;
+        width: 40px; height: 40px;
+        background: rgba(40,60,100,0.3);
+        border: 1px solid rgba(80,120,200,0.4);
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        backdrop-filter: blur(4px);
+        z-index: 500;
+    }
+    #menuBtn span {
+        width: 22px;
+        height: 3px;
+        background: #6fa2d9;
+        border-radius: 4px;
+        position: relative;
+    }
+    #menuBtn span::before, #menuBtn span::after {
+        content: "";
+        position: absolute;
+        width: 22px; height: 3px;
+        background: #6fa2d9;
+        border-radius: 4px;
+        left: 0;
+    }
+    #menuBtn span::before { top: -7px; }
+    #menuBtn span::after { top: 7px; }
+
+    /* MENU LATERAL */
+    #sideMenu {
+        position: fixed;
+        top: 0; left: -260px;
+        width: 260px; height: 100vh;
+        background: rgba(20,30,55,0.45);
+        backdrop-filter: blur(8px);
+        border-right: 1px solid rgba(60,100,160,0.3);
+        transition: left .35s ease;
+        padding: 20px;
+        z-index: 400;
+    }
+
+    #sideMenu.open { left: 0; }
+
+    #sideMenu h2 {
+        color: #8fb7df;
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+    #sideMenu a {
+        color: #bcd6f3;
+        display: block;
+        padding: 10px 0;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(100,150,200,0.2);
+    }
+
+    /* CONTENIDO CON BLUR */
+    #contentBox {
+        position: relative;
+        margin: 80px auto;
+        width: 80%;
+        max-width: 900px;
+        background: rgba(20,30,55,0.35);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(100, 107, 200, 0.3);
+        border-radius: 12px;
+        padding: 30px;
+        color: #dce6f5;
+        z-index: 200;
+    }
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="spinner"></div></div>
+<div class="centerGlow"></div>
+<canvas id="bgCanvas"></canvas>
+
+<div id="menuBtn"><span></span></div>
+
+<div id="sideMenu">
+    <h2>Menú</h2>
+    <a href="index.html">Inicio</a>
+    <a href="atajos.html">Atajos de Windows</a>
+    <a href="sistemas.html">Tipos de sistemas operativos</a>
+    <a href="requisitos.html">Requisitos mínimos de instalación</a>
+    <a href="virtualbox.html">Instalación en VirtualBox</a>
+    <a href="equipo_real.html">Instalación en Equipo Real</a>
+    <a href="mesa.html">Mesa de Servicio</a>
+    <a href="juego.html">Juego / Actividad</a>
+</div>
+
+
+
+
+
+<!-- CONTENIDO PRINCIPAL -->
+<div id="contentBox">
+    <h1>Instalación en Equipo Real</h1>
+<br><br>
+<p align="justify">
+
+Durante el proceso de práctica se realizaron pruebas de instalación de diferentes sistemas operativos, incluyendo Windows XP, Windows 7, Windows 8.1, Windows 10, Windows 11 y Ubuntu. Cada instalación permitió explorar sus particularidades, desde los requisitos mínimos hasta las herramientas propias de cada entorno. El trabajo con versiones antiguas como XP y 7 ayudó a comprender la evolución histórica de las interfaces y funciones, mientras que las versiones más recientes como Windows 10 y 11 mostraron los avances en seguridad, compatibilidad y rendimiento. Por su parte, Ubuntu ofreció una visión distinta al introducirnos en el mundo de los sistemas operativos basados en Linux, con su filosofía de software libre y gran flexibilidad.
+<br><br>
+
+<center><img src="SOS.webp" alt="" width="500"></center>
+
+<br><br>
+La experiencia de instalar y probar todos estos sistemas resultó muy útil, ya que permitió comparar directamente sus diferencias, identificar ventajas y limitaciones, y reforzar el aprendizaje práctico sobre administración y configuración. En conjunto, este ejercicio nos sirvió bastante para consolidar conocimientos y adquirir una visión más amplia sobre el funcionamiento de los sistemas operativos en distintos contextos.
+
+<br><br>
+
+<video src="video3.mp4" width="810" height="500" controls></video>
+
+    
+    <br><br>
+<center>
+
+    <h3>Para ir a la pagina de la aplicacion de Comandos click al boton</h3>
+    <br><br>
+
+
+
+<button onclick="window.open('https://massgrave-dev.translate.goog/?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc')" 
+        style="background-color:#4682bb; color:white; padding:12px 24px; 
+               border:none; border-radius:8px; cursor:pointer; font-size:16px;">
+  Ir a la Pagina
+</button>
+</p>
+</div>
+</center>
+
+
+
+
+<script>
+// LOADER corto
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        document.getElementById("loader").classList.add("hidden");
+    }, 400);
+});
+
+// MENU lateral
+const menuBtn = document.getElementById("menuBtn");
+const sideMenu = document.getElementById("sideMenu");
+menuBtn.onclick = () => sideMenu.classList.toggle("open");
+
+// CANVAS
+const canvas = document.getElementById("bgCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let mouse = { x: null, y: null };
+window.addEventListener("mousemove", e => { mouse.x = e.x; mouse.y = e.y; });
+
+class Node {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.r = Math.random() * 3 + 1;
+        this.vx = (Math.random() - 0.5) * 0.35;
+        this.vy = (Math.random() - 0.5) * 0.35;
+        this.alpha = Math.random() * 0.6 + 0.4; // transparencia
+    }
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+    }
+    draw() {
+        ctx.fillStyle = `rgba(39, 55, 227,${this.alpha})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+let nodes = [];
+const totalNodes = 130;
+for (let i = 0; i < totalNodes; i++) nodes.push(new Node());
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    nodes.forEach(n => {
+        n.update();
+        n.draw();
+    });
+
+    // Líneas solo cerca del mouse
+    nodes.forEach(n => {
+        let dist = Math.hypot(mouse.x - n.x, mouse.y - n.y);
+        if (dist < 140) {
+            ctx.strokeStyle = `rgba(55, 70, 230, ${1 - dist / 140})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener("resize", () => {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+});
+</script>
+</body>
+</html>
